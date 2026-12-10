@@ -324,7 +324,7 @@ result = fb.bootstrap(control, treatment, spotify_style=True, q=0.5)
 
 ## ⚡ Performance Benchmarks
 
-Benchmarks on Apple Silicon M4 Max (16 cores, 48 GB RAM), Python 3.12.11, NumPy 2.4.4, joblib 1.5.3, `fastbootstrap` 1.8.6. The batch-size heuristic is unchanged in 1.8.7 and 1.8.8, so these numbers still apply.
+Benchmarks on Apple Silicon M4 Max (16 cores, 48 GB RAM), Python 3.12.11, NumPy 2.4.4, joblib 1.5.3, `fastbootstrap` 1.8.6. The batch-size heuristic is unchanged in 1.8.7, 1.8.8 and 1.8.9, so these numbers still apply.
 
 **Methodology.** Each cell reports `min` of **3 warm runs after a 1-iteration warmup**. The first joblib call pays a one-shot ~1 s `loky` worker-spawn penalty that is excluded by the warmup. Run-to-run noise is roughly ±3–5%, so differences below that are not significant. Reproduce by running the snippets at the end of this section.
 
@@ -545,6 +545,8 @@ Throughput ≈ 119 K samples/s for `'smart'`, the fastest configuration at this 
 > **Note (1.8.7):** Argument validation only — no change to the batch-size heuristic or to any result. `batch_size` and `n_jobs` are now checked up front and rejected with a `ValidationError` instead of surfacing as a `NumericalError` from joblib; NumPy integer scalars are accepted for both, and `n_jobs=None` (defer to an enclosing `joblib.parallel_backend`) is explicitly supported and typed as `Optional[int]` on the public API. The `ResourceWarning` from smart mode is now attributed to the calling line in user code rather than to a frame inside the package.
 
 > **Note (1.8.8):** Packaging only — no library code changed. Earlier releases shipped a wheel that contained just `img/*.png` and no Python modules (a global `[tool.hatch.build] include` disabled hatchling's package detection), so `pip install fastbootstrap` produced an unimportable package; the wheel now ships `fastbootstrap/`. Metadata gained an MIT `LICENSE`, license expression and classifiers, and `jupyter` moved to the optional `notebook` extra, cutting a default install from 114 to 36 packages.
+
+> **Note (1.8.9):** Breaking API change — `fastbootstrap/utils.py` and the public names `display_significance_result`, `display_bootstrap_summary`, `display_markdown_cell_by_significance` and `validate_arrays_compatible` were removed. Significance display stays in the example notebook, not in the package. `ipython` is no longer a runtime dependency (it moved to the `notebook` extra, `ipython>=9.13.0`), and the unused `tqdm` dependency was dropped. On the two-sample plot the null line is now black and dashed (`NULL_LINE_COLOR = "black"`, `NULL_LINE_STYLE = "--"`) at `DEFAULT_LINE_WIDTH` instead of `DEFAULT_LINE_WIDTH + 2`. Numerical results and smart batch sizing are unchanged, so the 1.8.6 benchmarks above still apply.
 
 **Reproduce locally:**
 

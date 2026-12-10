@@ -25,7 +25,8 @@ DEFAULT_LINE_WIDTH: Final[float] = 3.0
 DEFAULT_BIN_COUNT: Final[int] = 50
 SIGNIFICANCE_COLOR: Final[str] = "red"
 MEDIAN_COLOR: Final[str] = "black"
-NULL_LINE_COLOR: Final[str] = "white"
+NULL_LINE_COLOR: Final[str] = "black"
+NULL_LINE_STYLE: Final[str] = "--"
 
 # Quantile bounds
 DEFAULT_QUANTILE_LOWER: Final[float] = 0.01

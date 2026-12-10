@@ -49,7 +49,7 @@ See Also
 - Performance: README.md benchmarks section
 """
 
-__version__ = "1.8.8"
+__version__ = "1.8.9"
 __author__ = "Timofey Tkachenko"
 __email__ = "timofey_tkachenko@pm.me"
 __license__ = "MIT"
@@ -159,14 +159,6 @@ from .simulation import (
     power_analysis,
 )
 
-# Utility functions
-from .utils import (
-    display_bootstrap_summary,
-    display_markdown_cell_by_significance,
-    display_significance_result,
-    validate_arrays_compatible,
-)
-
 # Visualization functions
 from .visualization import (
     bootstrap_plot,
@@ -218,11 +210,6 @@ __all__ = [
     "ab_test_simulation",
     "aa_test_simulation",
     "power_analysis",
-    # Utility functions
-    "display_significance_result",
-    "display_bootstrap_summary",
-    "display_markdown_cell_by_significance",
-    "validate_arrays_compatible",
     # Configuration functions
     "set_default_bootstrap_samples",
     "set_default_confidence_level",

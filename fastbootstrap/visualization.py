@@ -26,6 +26,7 @@ from .constants import (
     DEFAULT_QUANTILE_UPPER,
     MEDIAN_COLOR,
     NULL_LINE_COLOR,
+    NULL_LINE_STYLE,
     SIGNIFICANCE_COLOR,
 )
 from .core import estimate_bin_params
@@ -166,7 +167,8 @@ def bootstrap_plot(
             plt.axvline(
                 x=0,
                 color=NULL_LINE_COLOR,
-                linewidth=DEFAULT_LINE_WIDTH + 2,
+                linestyle=NULL_LINE_STYLE,
+                linewidth=DEFAULT_LINE_WIDTH,
                 label="Null (H₀: difference = 0)",
             )
 
