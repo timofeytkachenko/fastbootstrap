@@ -609,15 +609,12 @@ wheels = [
 
 [[package]]
 name = "fastbootstrap"
-version = "1.8.10"
+version = "1.8.11"
 source = { editable = "." }
 dependencies = [
-    { name = "ipython" },
     { name = "joblib" },
-    { name = "jupyter" },
     { name = "matplotlib" },
     { name = "numpy" },
-    { name = "pandas" },
     { name = "plotly" },
     { name = "scipy" },
     { name = "seaborn" },
@@ -627,6 +624,7 @@ dependencies = [
 notebook = [
     { name = "ipython" },
     { name = "jupyter" },
+    { name = "pandas" },
 ]
 
 [package.dev-dependencies]
@@ -639,14 +637,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ipython", specifier = ">=9.13.0" },
     { name = "ipython", marker = "extra == 'notebook'", specifier = ">=9.13.0" },
     { name = "joblib", specifier = ">=1.5.1" },
-    { name = "jupyter", specifier = ">=1.1.1" },
     { name = "jupyter", marker = "extra == 'notebook'", specifier = ">=1.1.1" },
     { name = "matplotlib", specifier = ">=3.10.3" },
     { name = "numpy", specifier = ">=2.3.1" },
-    { name = "pandas", specifier = ">=2.3.1" },
+    { name = "pandas", marker = "extra == 'notebook'", specifier = ">=2.3.1" },
     { name = "plotly", specifier = ">=6.2.0" },
     { name = "scipy", specifier = ">=1.16.0" },
     { name = "seaborn", specifier = ">=0.13.2" },

@@ -33,7 +33,7 @@
 pip install fastbootstrap
 ```
 
-To also pull Jupyter for running [the example notebook](https://nbviewer.org/github/timofeytkachenko/fastbootstrap/blob/main/bootstrap_experiment.ipynb) locally:
+The `notebook` extra adds Jupyter, IPython and pandas, used to run [the example notebook](https://nbviewer.org/github/timofeytkachenko/fastbootstrap/blob/main/bootstrap_experiment.ipynb) locally:
 
 ```bash
 pip install "fastbootstrap[notebook]"
@@ -324,7 +324,7 @@ result = fb.bootstrap(control, treatment, spotify_style=True, q=0.5)
 
 ## ⚡ Performance Benchmarks
 
-Benchmarks on Apple Silicon M4 Max (16 cores, 48 GB RAM), Python 3.12.11, NumPy 2.4.4, joblib 1.5.3, `fastbootstrap` 1.8.6. The batch-size heuristic is unchanged in 1.8.7 through 1.8.10, so these numbers still apply.
+Benchmarks on Apple Silicon M4 Max (16 cores, 48 GB RAM), Python 3.12.11, NumPy 2.4.4, joblib 1.5.3, `fastbootstrap` 1.8.6. The batch-size heuristic is unchanged in 1.8.7 through 1.8.11, so these numbers still apply.
 
 **Methodology.** Each cell reports `min` of **3 warm runs after a 1-iteration warmup**. The first joblib call pays a one-shot ~1 s `loky` worker-spawn penalty that is excluded by the warmup. Run-to-run noise is roughly ±3–5%, so differences below that are not significant. Reproduce by running the snippets at the end of this section.
 
@@ -549,6 +549,8 @@ Throughput ≈ 119 K samples/s for `'smart'`, the fastest configuration at this 
 > **Note (1.8.9):** Breaking API change — `fastbootstrap/utils.py` and the public names `display_significance_result`, `display_bootstrap_summary`, `display_markdown_cell_by_significance` and `validate_arrays_compatible` were removed. Significance display stays in the example notebook, not in the package. `ipython` is no longer a runtime dependency (it moved to the `notebook` extra, `ipython>=9.13.0`), and the unused `tqdm` dependency was dropped. On the two-sample plot the null line is now black and dashed (`NULL_LINE_COLOR = "black"`, `NULL_LINE_STYLE = "--"`) at `DEFAULT_LINE_WIDTH` instead of `DEFAULT_LINE_WIDTH + 2`. Numerical results and smart batch sizing are unchanged, so the 1.8.6 benchmarks above still apply.
 
 > **Note (1.8.10):** Dependencies only — no library code or numerical results changed. `ipython>=9.13.0` and `jupyter>=1.1.1` are runtime dependencies again (they stay listed on the `notebook` extra as well). `nbqa[toolchain]` moved from the runtime dependencies into the dev group, and `isort` was dropped from dev. Smart batch sizing is unchanged, so the 1.8.6 benchmarks above still apply.
+
+> **Note (1.8.11):** Dependencies only — no library code or numerical results changed. `ipython`, `jupyter` and `pandas` moved from the runtime dependencies to the `notebook` extra, so `pip install fastbootstrap` no longer installs the notebook stack. Smart batch sizing is unchanged, so the 1.8.6 benchmarks above still apply.
 
 **Reproduce locally:**
 
