@@ -612,9 +612,10 @@ name = "fastbootstrap"
 version = "1.8.9"
 source = { editable = "." }
 dependencies = [
+    { name = "ipython" },
     { name = "joblib" },
+    { name = "jupyter" },
     { name = "matplotlib" },
-    { name = "nbqa", extra = ["toolchain"] },
     { name = "numpy" },
     { name = "pandas" },
     { name = "plotly" },
@@ -630,9 +631,7 @@ notebook = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "isort" },
-    { name = "jupyter" },
-    { name = "nbqa" },
+    { name = "nbqa", extra = ["toolchain"] },
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "ruff" },
@@ -640,11 +639,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "ipython", specifier = ">=9.13.0" },
     { name = "ipython", marker = "extra == 'notebook'", specifier = ">=9.13.0" },
     { name = "joblib", specifier = ">=1.5.1" },
+    { name = "jupyter", specifier = ">=1.1.1" },
     { name = "jupyter", marker = "extra == 'notebook'", specifier = ">=1.1.1" },
     { name = "matplotlib", specifier = ">=3.10.3" },
-    { name = "nbqa", extras = ["toolchain"], specifier = ">=1.9.1" },
     { name = "numpy", specifier = ">=2.3.1" },
     { name = "pandas", specifier = ">=2.3.1" },
     { name = "plotly", specifier = ">=6.2.0" },
@@ -655,9 +655,7 @@ provides-extras = ["notebook"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "isort", specifier = ">=6.0.1" },
-    { name = "jupyter", specifier = ">=1.1.1" },
-    { name = "nbqa", specifier = ">=1.9.1" },
+    { name = "nbqa", extras = ["toolchain"], specifier = ">=1.9.1" },
     { name = "pre-commit", specifier = ">=4.2.0" },
     { name = "pytest", specifier = ">=9.0.3" },
     { name = "ruff", specifier = ">=0.12.3" },
